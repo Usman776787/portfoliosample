@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #1b1b1b;
+            color: #fff;
+        }
+
+        .portfolio-container {
+            min-height: 100vh;
+            padding: 50px 10%;
+        }
+
+        .navlist {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .navlist li {
+            list-style: none;
+        }
+
+        .navlist li a {
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #5db9ee;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .navlist li a:hover,
+        .navlist li a.active {
+            background: #5db9ee;
+            color: #1b1b1b;
+        }
+
+        .content {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .content h1 {
+            font-size: 3rem;
+            color: #5db9ee;
+            margin-bottom: 20px;
+        }
+
+        .contact-section {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #262626;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(93, 185, 238, 0.5);
+            text-align: center;
+        }
+
+        .contact-section input, .contact-section textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: #333;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .contact-section input:focus, .contact-section textarea:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(93, 185, 238, 0.8);
+        }
+
+        .contact-section button {
+            background: #5db9ee;
+            color: #1b1b1b;
+            padding: 12px 20px;
+            border: none;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-section button:hover {
+            background: #3a8ac4;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        .footer {
+            background: #0f0f0f;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+            box-shadow: 0 -4px 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .footer .social-icons {
+            margin-bottom: 10px;
+        }
+
+        .footer .social-icons a {
+            color: #5db9ee;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .footer .social-icons a:hover {
+            color: #3a8ac4;
+        }
+
+        .footer p {
+            color: #ccc;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="navlist">
+        <li><a href="index.html "target="_parent">Home</a></li>
+        <li><a href="about.html" target="_parent">About</a></li>
+        <li><a href="education.html" target="_parent">Education</a></li>
+        <li><a href="skills.html" target="_parent">Skills</a></li>
+        <li><a href="project.html "target="_parent">Projects</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="portfolio-container">
+        <div class="content">
+            <h1>Contact Me</h1>
+            <p>Email: ahmadraza@example.com</p>
+        </div>
+
+        <div class="contact-section">
+            <h2>Send a Message</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name">
+                <input type="email" id="email" placeholder="Your Email">
+                <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+                <button type="submit">Send</button>
+                <p class="message" id="responseMessage"></p>
+            </form>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p>© 2025 Ahmad Raza. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+            let responseMessage = document.getElementById("responseMessage");
+
+            if (name === "" || email === "" || message === "") {
+                responseMessage.style.color = "red";
+                responseMessage.innerText = "All fields are required!";
+            } else {
+                responseMessage.style.color = "green";
+                responseMessage.innerText = "Message sent successfully!";
+                
+            
+                setTimeout(() => {
+                    document.getElementById("contactForm").reset();
+                    responseMessage.innerText = "";
+                }, 2000);
+            }
+        });
+    </script>
+
+</body>
+</html>
